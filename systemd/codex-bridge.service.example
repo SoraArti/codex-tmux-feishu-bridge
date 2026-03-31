@@ -1,0 +1,16 @@
+[Unit]
+Description=Codex Feishu Bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/codex_watcher
+EnvironmentFile=%h/codex_watcher/.env
+ExecStart=%h/codex_watcher/start_bridge.sh
+ExecStop=%h/codex_watcher/stop_bridge.sh
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target
